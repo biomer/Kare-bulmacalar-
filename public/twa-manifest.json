@@ -1,0 +1,57 @@
+{
+  "packageId": "com.karebulmaca.app",
+  "host": "ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app",
+  "name": "Kare Bulmaca",
+  "launcherName": "Kare Bulmaca",
+  "display": "standalone",
+  "themeColor": "#243E29",
+  "themeColorDark": "#18291E",
+  "navigationColor": "#243E29",
+  "navigationColorDark": "#18291E",
+  "navigationDividerColor": "#CFDDC9",
+  "navigationDividerColorDark": "#243E29",
+  "backgroundColor": "#EFF4EC",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "karebulmaca"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Bugünün Bulmacası",
+      "shortName": "Oyna",
+      "url": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/?view=play",
+      "chosenIconUrl": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/pwa-192x192.png"
+    },
+    {
+      "name": "Bulmaca Arşivi",
+      "shortName": "Arşiv",
+      "url": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/?view=archive",
+      "chosenIconUrl": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": false
+    },
+    "locationDelegation": {
+      "enabled": false
+    }
+  },
+  "orientation": "portrait",
+  "fingerprints": [],
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app/",
+  "minSdkVersion": 21,
+  "enableSiteSettingsShortcut": true
+}

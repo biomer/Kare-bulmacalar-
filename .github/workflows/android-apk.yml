@@ -1,0 +1,60 @@
+name: Build Android APK and Play Store AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: 'Public HTTPS URL of deployed Kare Bulmaca app'
+        required: true
+        default: 'https://ais-pre-4m7pkmcqsgeom5vmm7ceo5-299235349046.europe-west2.run.app'
+      package_id:
+        description: 'Android Package ID'
+        required: true
+        default: 'com.karebulmaca.app'
+
+jobs:
+  build-twa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate Android Keystore (ephemeral if not provided)
+        run: |
+          keytool -genkeypair -v \
+            -keystore android.keystore \
+            -alias karebulmaca \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass karebulmaca123 -keypass karebulmaca123 \
+            -dname "CN=Kare Bulmaca, OU=Mobile, O=Kare Bulmaca, L=Istanbul, S=Istanbul, C=TR"
+
+      - name: Build TWA APK and AAB with Bubblewrap
+        run: |
+          mkdir -p twa-build
+          cd twa-build
+          cp ../android.keystore ./android.keystore
+          curl -fsSL "${{ inputs.app_url }}/twa-manifest.json?package=${{ inputs.package_id }}" -o twa-manifest.json
+          npx --yes @bubblewrap/cli update --skipPwaValidation || true
+          npx --yes @bubblewrap/cli build --skipPwaValidation
+
+      - name: Upload APK and AAB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kare-bulmaca-android-release
+          path: |
+            twa-build/*.apk
+            twa-build/*.aab
